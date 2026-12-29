@@ -1,4 +1,4 @@
-"""Dashboard do Network Performance Analyzer.
+"""Dashboard do NetTriage.
 
 Uso: streamlit run dashboard/app.py
 O arquivo de configuração pode ser trocado pela variável de ambiente NPA_CONFIG.
@@ -21,7 +21,7 @@ from npa.relatorio import LINHAS, formatar
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 
-st.set_page_config(page_title="Network Performance Analyzer", layout="wide")
+st.set_page_config(page_title="NetTriage", layout="wide")
 
 
 def consultar(caminho: str, funcao, *argumentos):
@@ -120,7 +120,7 @@ resumo = resumo_por_destino(filtradas, config.intervalo_s)
 
 # --- Cabeçalho ---------------------------------------------------------------
 
-st.title("Network Performance Analyzer")
+st.title("NetTriage")
 st.caption(
     f"Sessão {sessao_id} · {sessao.interface} · "
     f"{hora_local(sessao.inicio_utc)} a {hora_local(sessao.fim_utc)} (horário de Brasília)"

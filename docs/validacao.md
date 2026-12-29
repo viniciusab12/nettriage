@@ -11,7 +11,7 @@ Uma etapa só fecha quando o critério é atendido e o resultado está anotado a
 - Problemas encontrados:
   - pyproject.toml não salvo: o pip instalou o pacote como "npa 0.0.0", sem o pytest. Corrigido salvando o arquivo e reinstalando.
   - test_ambiente.py criado em tests/fixtures: corrigido movendo para tests/.
-- Repositório: https://github.com/viniciusab12/network-performance-analyzer
+- Repositório: https://github.com/viniciusab12/nettriage
 
 ## Etapa 1: parser do ping
 

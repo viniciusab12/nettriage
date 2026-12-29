@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "network-performance-analyzer"
+name = "nettriage"
 version = "0.0.1"
 description = "Monitoramento e análise de desempenho de redes com medições reais de ping."
 readme = "README.md"

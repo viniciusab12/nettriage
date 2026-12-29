@@ -54,7 +54,7 @@ def ambiente(tmp_path, monkeypatch):
 def test_pagina_abre_sem_erros_e_mostra_os_destinos(ambiente):
     pagina = AppTest.from_file(APP, default_timeout=30).run()
     assert not pagina.exception
-    assert pagina.title[0].value == "Network Performance Analyzer"
+    assert pagina.title[0].value == "NetTriage"
     rotulos = [m.label for m in pagina.metric]
     assert rotulos.count("Mediana do RTT") == 2
     assert pagina.metric[0].value == "2,0 ms"

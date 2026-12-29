@@ -1,4 +1,4 @@
-# Network Performance Analyzer
+# NetTriage
 
 Ferramenta em Python que mede uma rede com ping, detecta períodos de degradação
 e indica onde o problema provavelmente está: na rede local, no acesso da
