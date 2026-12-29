@@ -27,7 +27,7 @@ diferentes, com o resultado esperado definido antes do teste.
 | Perda de 20% em um destino | Destino ou rota até ele | detectada | detectada |
 | Queda total de 30 s | Rede local, interrupção de 30 s | detectada | detectada |
 
-![RTT durante o teste: os dois atrasos aparecem como blocos elevados](docs/imagens/rtt.png)
+![RTT nos três destinos durante as quatro falhas, com a localização indicada em cada uma](docs/imagens/rtt.png)
 
 As falhas foram intensas e simuladas no próprio computador. Também houve eventos
 sem falha provocada, dois deles com localização duvidosa. Detalhes em
