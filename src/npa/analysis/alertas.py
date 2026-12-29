@@ -205,7 +205,9 @@ def eventos(
 # --- Localização provável da falha ------------------------------------------
 
 REDE_LOCAL = "Rede local"
-ACESSO = "Acesso ou operadora"
+# Os externos pioram juntos e o gateway não: o problema está depois do roteador, mas os
+# dados não separam operadora, rota e destinos.
+ACESSO = "Trecho externo à rede local"
 DESTINO = "Destino ou rota até ele"
 ACESSO_OU_DESTINO = "Acesso, operadora ou destino"
 GATEWAY_ICMP = "Gateway (prioridade baixa ao ICMP)"

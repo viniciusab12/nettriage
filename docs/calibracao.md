@@ -52,6 +52,9 @@ atingiram também o gateway.
 | 60% | Rede local | Rede local | certa, 63% | certa, 54% |
 | 50% | Rede local | Rede local | certa, 63% | errada |
 
+O rótulo "Acesso ou operadora" passou a ser "Trecho externo à rede local" em
+29/12/2026. A regra é a mesma.
+
 As falhas B e C foram provocadas e têm causa conhecida (Etapa 6). A porcentagem
 ao lado é a parte das janelas do evento com a localização indicada.
 

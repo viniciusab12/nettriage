@@ -186,3 +186,9 @@ Medianas na ordem gateway, Cloudflare DNS e Google DNS.
   - São três medições por salto, em poucos momentos do mesmo dia e em uma única rede.
   - O traceroute mostra só o caminho de ida, e a rota não é gravada no banco nem ligada aos eventos.
   - Throughput com iperf3 não foi implementado: exige um segundo equipamento próprio na mesma rede.
+
+## Revisão de 29/12/2026: rótulo da localização
+
+- O rótulo "Acesso ou operadora" passou a ser "Trecho externo à rede local". Quando os destinos externos pioram e o gateway não, os dados mostram que o problema está depois do roteador, mas não separam operadora, rota e destinos.
+- A regra de localização não mudou. Os registros das Etapas 5 e 6 mantêm o rótulo usado na época.
+- Resultado do pytest: 171 passed

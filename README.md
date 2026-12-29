@@ -1,8 +1,8 @@
 # NetTriage
 
 Ferramenta em Python que mede uma rede com ping, detecta períodos de degradação
-e indica onde o problema provavelmente está: na rede local, no acesso da
-operadora ou no destino.
+e indica onde o problema provavelmente está: na rede local, no trecho
+externo a ela ou em um destino específico.
 
 ![Dashboard com as métricas e os eventos de uma sessão real](docs/imagens/dashboard.png)
 
@@ -23,7 +23,7 @@ diferentes, com o resultado esperado definido antes do teste.
 | Falha provocada | Localização indicada | Rede 1 | Rede 2 |
 |---|---|---|---|
 | Atraso de cerca de 75 ms em todos | Rede local | detectada | detectada |
-| Atraso de cerca de 75 ms só nos externos | Acesso ou operadora | detectada | detectada |
+| Atraso de cerca de 75 ms só nos externos | Trecho externo à rede local | detectada | detectada |
 | Perda de 20% em um destino | Destino ou rota até ele | detectada | detectada |
 | Queda total de 30 s | Rede local, interrupção de 30 s | detectada | detectada |
 
