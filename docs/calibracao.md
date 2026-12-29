@@ -35,6 +35,31 @@ Sessão nova, na rede da viagem, com os limites já definidos (referência: 1, 5
 mantidos. Dos 3 momentos detectados, 2 têm piora visível nos três destinos e 1
 tem localização duvidosa. Detalhes em docs/validacao.md.
 
+## Localização: 70% dos limites de atenção
+
+Quando um destino passa do limite, os outros contam como afetados a partir de
+70% do limite de atenção. Isso muda só a localização, não os eventos detectados.
+
+Motivo: em dois eventos (sessão 7, 18:27, e sessão 9, 19:43), um destino ficou
+pouco abaixo do limite e a origem apontada foi provavelmente errada: os picos
+atingiram também o gateway.
+
+| Fração | Sessão 7, 18:27 | Sessão 9, 19:43 | Falha B | Falha C |
+|---|---|---|---|---|
+| 100% | Destino (Cloudflare) | Acesso ou operadora | certa, 68% | certa, 79% |
+| 80% | Acesso ou operadora | Rede local | certa, 68% | certa, 71% |
+| 70% | Acesso ou operadora | Rede local | certa, 68% | certa, 67% |
+| 60% | Rede local | Rede local | certa, 63% | certa, 54% |
+| 50% | Rede local | Rede local | certa, 63% | errada |
+
+As falhas B e C foram provocadas e têm causa conhecida (Etapa 6). A porcentagem
+ao lado é a parte das janelas do evento com a localização indicada.
+
+- 70% corrige o evento das 19:43 e mantém certas as falhas B e C.
+- 60% corrigiria os dois, mas deixaria a falha C perto do erro.
+- O evento das 18:27 continua com localização duvidosa.
+- O valor foi escolhido com essas mesmas sessões. Falta confirmar com uma nova.
+
 ## Limitações
 
 - São só quatro sessões, todas por Wi-Fi. Três serviram para escolher os limites

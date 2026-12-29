@@ -67,3 +67,17 @@ def test_piora_so_nos_externos_e_localizada_no_acesso():
 def test_margem_maior_na_configuracao_ignora_a_mesma_piora():
     piora = {"Gateway": 5, "Google DNS": 5, "Cloudflare DNS": 5}
     assert detectar_eventos(tentativas(piora), ConfigAlertas(margem_atencao_ms=6)).empty
+
+
+def test_gateway_pouco_abaixo_do_limite_conta_na_localizacao():
+    # O gateway piora 1,5 ms, abaixo da margem de 2 ms mas acima de 70% dela.
+    lista = detectar_eventos(tentativas({"Gateway": 1.5, "Google DNS": 5, "Cloudflare DNS": 5}), ConfigAlertas())
+    assert set(lista["destino"]) == {"Google DNS", "Cloudflare DNS"}   # o gateway não abre evento
+    assert set(lista["localizacao"]) == {REDE_LOCAL}
+
+
+def test_gateway_com_piora_pequena_nao_muda_a_localizacao():
+    lista = detectar_eventos(tentativas({"Gateway": 1.0, "Google DNS": 5, "Cloudflare DNS": 5}), ConfigAlertas())
+    assert set(lista["localizacao"]) == {ACESSO}
+
+    

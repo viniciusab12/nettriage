@@ -6,7 +6,7 @@ Avaliar janelas, e não tentativas isoladas, evita que um pico de 1 s vire alert
 """
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pandas as pd
 
@@ -272,6 +272,36 @@ def localizar_eventos(lista_eventos: pd.DataFrame, localizacoes: pd.DataFrame, p
     return lista_eventos.assign(localizacao=principais, localizacao_pct=percentuais)
 
 
+# Fração dos limites de atenção usada só para localizar (docs/calibracao.md).
+FRACAO_LOCALIZACAO = 0.7
+
+
+def classificar_para_localizar(
+    tabela_janelas: pd.DataFrame,
+    classificadas: pd.DataFrame,
+    limites: dict[str, Limites],
+) -> pd.DataFrame:
+    """Severidades usadas na localização, com limites de atenção reduzidos.
+
+    Se um destino passou do limite, os outros contam como afetados a partir de uma
+    fração dele. Assim, ficar um pouco abaixo do limite não muda a origem apontada.
+    Janelas em que ninguém passou do limite normal continuam normais.
+    """
+    reduzidos = {
+        destino: replace(
+            lim,
+            margem_atencao_ms=lim.margem_atencao_ms * FRACAO_LOCALIZACAO,
+            perda_atencao_pct=lim.perda_atencao_pct * FRACAO_LOCALIZACAO,
+            variacao_atencao_ms=lim.variacao_atencao_ms * FRACAO_LOCALIZACAO,
+        )
+        for destino, lim in limites.items()
+    }
+    resultado = classificar_janelas(tabela_janelas, reduzidos)
+    pior_da_janela = classificadas.groupby(["sessao_id", "seq_inicio"])["severidade"].transform("max")
+    resultado.loc[pior_da_janela == NORMAL, "severidade"] = NORMAL
+    return resultado
+
+
 # --- Montagem completa a partir da configuração ------------------------------
 
 
@@ -311,6 +341,9 @@ def detectar_eventos(
 ) -> pd.DataFrame:
     """Janelas, classificação, eventos com histerese e localização, numa chamada só."""
     papeis = dict(zip(tentativas["destino"], tentativas["papel"]))
-    classificadas = classificar_janelas(janelas(tentativas), montar_limites(tentativas, alertas, referencias))
+    limites = montar_limites(tentativas, alertas, referencias)
+    tabela_janelas = janelas(tentativas)
+    classificadas = classificar_janelas(tabela_janelas, limites)
     lista = eventos(classificadas, intervalo_s=intervalo_s)
-    return localizar_eventos(lista, localizar_janelas(classificadas, papeis))
+    para_localizar = classificar_para_localizar(tabela_janelas, classificadas, limites)
+    return localizar_eventos(lista, localizar_janelas(para_localizar, papeis))
