@@ -58,7 +58,9 @@ ao lado é a parte das janelas do evento com a localização indicada.
 - 70% corrige o evento das 19:43 e mantém certas as falhas B e C.
 - 60% corrigiria os dois, mas deixaria a falha C perto do erro.
 - O evento das 18:27 continua com localização duvidosa.
-- O valor foi escolhido com essas mesmas sessões. Falta confirmar com uma nova.
+- O valor foi escolhido com essas mesmas sessões. Na sessão 10, em outra rede, as
+  quatro falhas provocadas tiveram a localização certa com 70%, mas também teriam
+  com 100%. Falta um caso novo em que a regra faça diferença.
 
 ## Limitações
 

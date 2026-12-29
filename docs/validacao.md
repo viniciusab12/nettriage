@@ -144,3 +144,26 @@ Medianas na ordem gateway, Cloudflare DNS e Google DNS.
   - Um único experimento, com uma repetição de cada falha, todas simuladas no próprio computador. Não houve falha real de roteador ou de operadora.
   - Só foram testadas falhas intensas (atraso de cerca de 80 ms, perda de 20%). Falhas próximas dos limites não foram testadas.
   - O início exibido é o da primeira janela de 60 s afetada. Na sessão 9, ele ficou de 30 a 60 s antes da falha.
+
+### Repetição em casa, com a regra de localização de 70%
+
+- Objetivo: repetir as quatro falhas em outra rede e conferir a regra de localização de 70% com dados não usados para escolhê-la.
+- Data: 29/12/2026
+- Ambiente: Wi-Fi, rede de casa, gateway 192.168.2.1.
+- Resultado do pytest: 152 passed
+- Sessão 10 (15:08:44 a 15:36:13): 4.950 tentativas, sem lacunas. Interrompida pelo usuário cerca de 2 minutos e 30 segundos antes do previsto e 1 minuto depois da última falha. O maior atraso não foi registrado.
+
+| Falha | Horário | Medido durante a falha | Evento detectado | Localização |
+|---|---|---|---|---|
+| A: atraso nos três | 15:13:44 a 15:16:44 | medianas 75 / 90 / 95 ms | Degradado nos três, 15:13:04 a 15:13:14, 290 a 300 s | Rede local (100%) |
+| B: atraso nos externos | 15:20:44 a 15:23:44 | medianas 1 / 93 / 98,5 ms | Degradado nos externos, 15:20:14, 240 s | Acesso ou operadora (95%) |
+| C: perda de 20% no Google | 15:27:44 a 15:30:44 | 35 perdas em 180 (19,4%) | Degradado no Google, 15:26:54, 280 s | Destino ou rota até ele: Google DNS (100%) |
+| D: queda de 30 s | 15:34:44 a 15:35:14 | 30 perdas em 30 nos três | 1 interrupção de 30 s em cada destino; Degradado por perda | Rede local (100%) |
+
+- Resultado: as 4 falhas foram detectadas, com a localização prevista.
+- Observações:
+  - Houve ainda um evento às 15:09:34 a 15:09:44 nos três destinos (Atenção, Rede local), sem falha provocada, com picos simultâneos de até 187 ms.
+  - Sem a regra de 70%, as localizações desta sessão seriam as mesmas. A sessão mostra que a regra não atrapalhou, mas não mostra que ela melhora o resultado.
+- Limitações:
+  - A falha C não é uma repetição independente: as 35 perdas caíram exatamente nas mesmas posições da sessão 9. O Clumsy parece repetir a mesma sequência de sorteio sempre que é aberto.
+  - O fechamento do evento da falha D não foi observado, porque a coleta terminou antes.
