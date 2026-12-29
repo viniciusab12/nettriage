@@ -167,3 +167,22 @@ Medianas na ordem gateway, Cloudflare DNS e Google DNS.
 - Limitações:
   - A falha C não é uma repetição independente: as 35 perdas caíram exatamente nas mesmas posições da sessão 9. O Clumsy parece repetir a mesma sequência de sorteio sempre que é aberto.
   - O fechamento do evento da falha D não foi observado, porque a coleta terminou antes.
+
+## Etapa 7: traceroute
+
+- Critério: rota até os destinos externos medida pelo programa, com indicação do trecho em que o atraso aumenta e se mantém até o destino.
+- Data: 29/12/2026
+- Partes: 7.1 leitura da saída do tracert, com três capturas reais; 7.2 execução, análise e comando python -m npa.rota.
+- Resultado do pytest: 171 passed
+- Medição na rede de casa (Wi-Fi):
+  - Cloudflare DNS: 16 saltos, 17 ms até o destino, maior aumento sustentado de 11,5 ms entre os saltos 6 e 7.
+  - Google DNS: 16 saltos, 22 ms até o destino, maior aumento sustentado de 9,5 ms entre os saltos 6 e 7.
+- Observações:
+  - O trecho é o mesmo nas duas rotas e nas capturas anteriores. Os dois saltos têm endereço privado, o que indica atraso dentro da rede da operadora. A causa mais provável é distância, sem confirmação.
+  - O Windows escreve "Rastreamento concluído" mesmo quando para no limite de saltos. A chegada é decidida pelo endereço do último salto.
+  - Saltos intermediários com respostas faltando não indicam perda quando o destino responde às três medições. O salto 11 da rota do Google não respondeu nenhuma vez, e o destino respondeu a todas.
+  - Nas capturas do repositório, os endereços internos da operadora foram trocados por endereços de exemplo.
+- Limitações:
+  - São três medições por salto, em poucos momentos do mesmo dia e em uma única rede.
+  - O traceroute mostra só o caminho de ida, e a rota não é gravada no banco nem ligada aos eventos.
+  - Throughput com iperf3 não foi implementado: exige um segundo equipamento próprio na mesma rede.
